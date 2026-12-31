@@ -68,8 +68,20 @@ prepend_preloaders = [
 
 [opener]
     edit = [
-        { run = "$EDITOR %s", block = true, for = "unix" },
-        { run = "%EDITOR% %s", block = true, for = "windows" },
+        { run = "$EDITOR %s", desc = "$EDITOR", block = true, for = "unix" },
+        { run = "%EDITOR% %s", desc = "%EDITOR%", block = true, for = "windows" },
+    ]
+
+[open]
+    prepend_rules = [
+        # Text/XML-based files that should open in the system default GUI app
+        { url = "*.drawio", use = [ "open", "edit", "reveal" ] },
+        # Keep $EDITOR as default for text files, while exposing system Open in the interactive menu
+        { mime = "text/*", use = [ "edit", "open", "reveal" ] },
+    ]
+    append_rules = [
+        # Keep system Open as fallback default, while exposing $EDITOR in the interactive menu
+        { url = "*", use = [ "open", "edit", "reveal" ] },
     ]
 
 [tasks]
